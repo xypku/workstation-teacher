@@ -1,12 +1,13 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>教师班主任工作台</title>
-<meta name="description" content="教师班主任工作台 v4.0 · 个人工作台系列第 1 期：班主任班的学生档案、考勤、全科成绩、班级课表与值日表，任教各班的课表、教学进度、作业和成绩管理，学科知识库，题库组卷、拍照批改和错题集，以及 AI 助手。单文件，数据只存在本机。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Crect x='-24' y='-24' width='48' height='48' rx='13' fill='%23171717'/%3E%3Ccircle cx='0' cy='-2' r='11' fill='%23fff'/%3E%3Cellipse cx='-4' cy='-2' rx='2.6' ry='3.1' fill='%23171717'/%3E%3Cellipse cx='4' cy='-2' rx='2.6' ry='3.1' fill='%23171717'/%3E%3Cpath d='M-10 9 Q0 14 10 9 L11 14 Q0 19 -11 14 Z' fill='%23e5483b'/%3E%3C/svg%3E">
-<style>
+<!DOCTYPE html>
+<html data-page-node-id="QrLOtSQqfIH6Ps8JW340wy" lang="zh-CN">
+<head data-page-node-id="bPIwvxxP83hqtGwu6f4i11">
+<script data-page-node-id="bSLIjiNKlOsJU80HLVwI4m" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="mONI5MeBbwJzQunzD1J0gu" charset="utf-8">
+<meta data-page-node-id="3DbAyzstR0wWsYiEmVzfP9" content="width=device-width, initial-scale=1" name="viewport">
+<title data-page-node-id="qNYl53T0eyxgQiNMCodjwm" data-pnid-children="5Mm2LvcIhO6nLMTVSfAkJX">教师班主任工作台</title>
+<meta data-page-node-id="OPH6BIpLeWMlmavd63z6IF" content="教师班主任工作台 v4.0 · 个人工作台系列第 1 期：班主任班的学生档案、考勤、全科成绩、班级课表与值日表，任教各班的课表、教学进度、作业和成绩管理，学科知识库，题库组卷、拍照批改和错题集，以及 AI 助手。单文件，数据只存在本机。" name="description">
+<link data-page-node-id="Wi4147ml5BXnSXtyROrSR1" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Crect x='-24' y='-24' width='48' height='48' rx='13' fill='%23171717'/%3E%3Ccircle cx='0' cy='-2' r='11' fill='%23fff'/%3E%3Cellipse cx='-4' cy='-2' rx='2.6' ry='3.1' fill='%23171717'/%3E%3Cellipse cx='4' cy='-2' rx='2.6' ry='3.1' fill='%23171717'/%3E%3Cpath d='M-10 9 Q0 14 10 9 L11 14 Q0 19 -11 14 Z' fill='%23e5483b'/%3E%3C/svg%3E" rel="icon">
+<style data-page-node-id="BrBe0Dif2AE9DcUIM8VD69" data-pnid-children="l7TPLDKqYuUvvRFHQvEpA5">
 /* =========================================================
    教师班主任工作台 v4.0 · 白色科技感
    ========================================================= */
@@ -2129,13 +2130,13 @@ label.kw-chk:hover { background: #f6f6f4; }
 
 </style>
 </head>
-<body>
-<div id="app" class="app"></div>
-<div id="drawerHost"></div>
-<div id="modalHost"></div>
-<div id="hcard" class="hcard" role="tooltip"></div>
-<div id="tip" class="tip"></div>
-<script>
+<body data-page-node-id="TV9vjXylk8o7HqU8QSZcaY">
+<div data-page-node-id="hk2Pc6mblHK29AA4JutNvZ" class="app" id="app"></div>
+<div data-page-node-id="Y79OIHOfLmup1JFdc2yxKy" id="drawerHost"></div>
+<div data-page-node-id="BOQe6y4i1nmIpAg1Jpb8o4" id="modalHost"></div>
+<div data-page-node-id="CGkqDUPvOAsm1PN64prLUE" class="hcard" id="hcard" role="tooltip"></div>
+<div data-page-node-id="aYzV3T4Y8sQdkQqoHhbPiT" class="tip" id="tip"></div>
+<script data-page-node-id="nXwroVnB2HyitMKThD507m" data-pnid-children="sJfFL7DZ21Tcv64l4RV3fY">
 /*
   教师班主任工作台 v6.0 · 个人工作台系列 第 1 期（任课 + 班主任 + 题目管理 + 知识库 + 备课 + 班级大屏）
   Developed by @赛博老爸
@@ -3330,6 +3331,7 @@ function defaultState() {
       anim: true,
       ai: { provider: 'deepseek', base: 'https://api.deepseek.com', key: '', model: 'deepseek-flash', vmodel: '', mask: true, temp: 0.7 },
       mm: mmDefault(),
+      aiProfiles: [],
       lastBackup: 0, onboarded: false, maskSeq: 0, cur: '',
       hr: '', subjects: subjectsPreset('初中'), hrNote: '', boardLeft: '', view: 'student', kbCur: ''
     },
@@ -3344,6 +3346,7 @@ function migrate(s) {
   if (looksV11(s)) s = fromV11(s);
   var d = defaultState();
   s.settings = Object.assign({}, d.settings, s.settings || {});
+  if (!Array.isArray(s.settings.aiProfiles)) s.settings.aiProfiles = [];
   ['ai', 'teacher', 'countdown', 'thr'].forEach(function (k) { s.settings[k] = Object.assign({}, d.settings[k], s.settings[k] || {}); });
   if (!Array.isArray(s.settings.periods) || !s.settings.periods.length) s.settings.periods = periodsPreset(s.settings.stage);
   s.settings.periods = s.settings.periods.filter(function (p) { return p && p.id; });
@@ -3501,14 +3504,14 @@ function demoState() {
     var scores = {};
     s.classes.forEach(function (c) {
       c.students.forEach(function (x) {
-        var f = info[x.id], p = clamp(0.73 + 0.11 * f.a + f.off + f.t * (ei - 1.5) + 0.035 * gauss(), 0.25, 0.985), row = {};
-        if (parts.length === 1) row['成绩'] = Math.round(p * 120);
+        var f = info[x.id], p = clamp(0.73 + 0.11 * f.a + f.off + f.t * (ei - 1.5) + 0.035 * gauss(), 0.25, 0.985), rw = {};
+        if (parts.length === 1) rw['成绩'] = Math.round(p * 120);
         else {
-          row['选择题'] = Math.round(clamp(p + 0.09 + 0.06 * gauss(), 0.2, 1) * 10) * 3;
-          row['填空题'] = Math.round(clamp(p + 0.01 + (c.id === 'c7' ? -0.06 : 0) + 0.08 * gauss(), 0, 1) * 6) * 3;
-          row['解答题'] = Math.round(clamp(p - 0.05 + 0.045 * gauss(), 0.1, 1) * 72);
+          rw['选择题'] = Math.round(clamp(p + 0.09 + 0.06 * gauss(), 0.2, 1) * 10) * 3;
+          rw['填空题'] = Math.round(clamp(p + 0.01 + (c.id === 'c7' ? -0.06 : 0) + 0.08 * gauss(), 0, 1) * 6) * 3;
+          rw['解答题'] = Math.round(clamp(p - 0.05 + 0.045 * gauss(), 0.1, 1) * 72);
         }
-        scores[x.id] = row;
+        scores[x.id] = rw;
       });
     });
     return { id: 'ex' + (ei + 1), name: ed[0], date: ed[1], type: ed[2], cids: ['c3', 'c4', 'c7'], parts: parts, scores: scores };
@@ -4643,9 +4646,9 @@ var IMG = {
         r.onupgradeneeded = function () { r.result.createObjectStore('img'); };
         r.onerror = function () { IMG.loaded = true; res(); };
         r.onsuccess = function () {
-          IMG.db = r.result; IMG.ok = true;
+          IMG.idb = r.result; IMG.ok = true;
           try {
-            var cur = IMG.db.transaction('img', 'readonly').objectStore('img').openCursor();
+            var cur = IMG.idb.transaction('img', 'readonly').objectStore('img').openCursor();
             cur.onsuccess = function () { var c = cur.result; if (c) { IMG.cache[c.key] = c.value; c.continue(); } else { IMG.loaded = true; res(); } };
             cur.onerror = function () { IMG.loaded = true; res(); };
           } catch (e) { IMG.loaded = true; res(); }
@@ -4657,12 +4660,12 @@ var IMG = {
   },
   put: function (id, data) {
     IMG.cache[id] = data;
-    if (IMG.ok) { try { IMG.db.transaction('img', 'readwrite').objectStore('img').put(data, id); return; } catch (e) { } }
+    if (IMG.ok) { try { IMG.idb.transaction('img', 'readwrite').objectStore('img').put(data, id); return; } catch (e) { } }
     if (S) { S.qimg = S.qimg || {}; S.qimg[id] = data; save(); }
   },
   del: function (id) {
     delete IMG.cache[id];
-    if (IMG.ok) { try { IMG.db.transaction('img', 'readwrite').objectStore('img').delete(id); } catch (e) { } }
+    if (IMG.ok) { try { IMG.idb.transaction('img', 'readwrite').objectStore('img').delete(id); } catch (e) { } }
     if (S && S.qimg) { delete S.qimg[id]; }
   },
   url: function (id) { return id ? IMG.cache[id] || '' : ''; },
@@ -11563,7 +11566,7 @@ UI.act['exam-save'] = function (el) {
   if (id) {
     var ex = examById(id);
     if (multiPart(ex) && parts.length === 1) { // 分项改为只录总分：把已录的分项合计成总分
-      Object.keys(ex.scores).forEach(function (sid) { var t = stuTotal(ex, sid); var row = ex.scores[sid]; if (t !== null) row['成绩'] = t; else if (stuAbsent(ex, sid)) row['成绩'] = null; });
+      Object.keys(ex.scores).forEach(function (sid) { var t = stuTotal(ex, sid); var rw = ex.scores[sid]; if (t !== null) rw['成绩'] = t; else if (stuAbsent(ex, sid)) rw['成绩'] = null; });
     }
     ex.name = name; ex.date = date; ex.type = type; ex.cids = cids; ex.parts = parts; ex.subs = subs; if (!ex.ss) ex.ss = {};
     if (own) delete ex.own; else ex.own = false;
@@ -17437,8 +17440,8 @@ function renderKS() {
     '<div class="field"><label>存到哪里</label><div class="seg light">' + [['w', ICON.brief + '工作手册'], ['c', ICON.grid + '知识卡片']].map(function (x) { return '<button type="button" class="' + (KS.to === x[0] ? 'on' : '') + '" data-act="ks-to" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
     '<div class="hint">' + (KS.to === 'w' ? '计划、总结、发言稿、方案这类教学以外的文字，存成一篇文稿' : '教案、课件大纲、讲评思路这类和知识点有关的内容，挂在知识点上') + '</div></div>';
   if (KS.to === 'w') {
-    var v = KS.dt ? 'dt:' + KS.dt : KS.cid;
-    h += '<div class="field"><label>放在</label><select class="sel" data-chg="ks-cat"><optgroup label="计划总结"><option value="dt:plan"' + (v === 'dt:plan' ? ' selected' : '') + '>计划</option><option value="dt:sum"' + (v === 'dt:sum' ? ' selected' : '') + '>总结</option></optgroup><optgroup label="资料的分类">' +
+    var v = KS.dt ? 'wk:' + KS.dt : KS.cid;
+    h += '<div class="field"><label>放在</label><select class="sel" data-chg="ks-cat"><optgroup label="计划总结"><option value="wk:plan"' + (v === 'wk:plan' ? ' selected' : '') + '>计划</option><option value="wk:sum"' + (v === 'wk:sum' ? ' selected' : '') + '>总结</option></optgroup><optgroup label="资料的分类">' +
       cats.map(function (c) { return '<option value="' + c.id + '"' + (v === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '<option value="+"' + (v === '+' || (!v && !cats.length) ? ' selected' : '') + '>＋ 新建分类…</option></optgroup></select></div>';
     if (KS.cid === '+' || (!KS.dt && !kwCat(KS.cid))) h += '<div class="field"><label>新分类的名称</label><input class="inp" id="ksCat" data-inp="ks-newcat" maxlength="20" value="' + esc(KS.newCat) + '" placeholder="如：班主任工作"></div>';
   } else if (!hasTree) h += '<div class="msg-err" style="margin-top:0">知识体系还是空的，先到「知识库 → 知识体系」里搭起来，才有知识点可以挂。也可以先存到工作手册里。</div>';
@@ -17449,7 +17452,7 @@ function renderKS() {
 UI.inp['ks-title'] = function (el) { KS.title = el.value; };
 UI.inp['ks-newcat'] = function (el) { KS.newCat = el.value; };
 UI.act['ks-to'] = function (el) { KS.to = el.getAttribute('data-v'); renderKS(); };
-UI.chg['ks-cat'] = function (el) { var v = el.value; if (v.indexOf('dt:') === 0) { KS.dt = v.slice(3); KS.cid = ''; } else { KS.dt = ''; KS.cid = v; } renderKS(); if (v === '+') { var i = $('#ksCat'); if (i) i.focus(); } };
+UI.chg['ks-cat'] = function (el) { var v = el.value; if (v.indexOf('wk:') === 0) { KS.dt = v.slice(3); KS.cid = ''; } else { KS.dt = ''; KS.cid = v; } renderKS(); if (v === '+') { var i = $('#ksCat'); if (i) i.focus(); } };
 UI.act['ks-type'] = function (el) { KS.type = el.getAttribute('data-v'); renderKS(); };
 UI.act['ks-node'] = function (el) { kbPick(el, { title: '挂在哪个知识点', cur: KS.nid }, function (id) { KS.nid = id; renderKS(); }); };
 UI.act['ks-save'] = function () {
@@ -17788,7 +17791,7 @@ CW_PARTS.push(function (CW) {
     root.innerHTML = '<div class="cw-player' + (lean ? ' cw-lean' : '') + '"><div class="cw-fit"><div class="cw-stage"></div></div>' +
       '<div class="cw-bar"><button type="button" class="cw-bb" data-a="list" title="目录">' + CW.ICO.list + '</button><button type="button" class="cw-bb" data-a="prev" title="上一页（←）">' + CW.ICO.prev + '</button><span class="cw-pg"></span><button type="button" class="cw-bb" data-a="next" title="下一页（→）">' + CW.ICO.next + '</button>' +
       '<span class="cw-bt"></span><span class="cw-grow"></span>' + (lean ? '' : '<span class="cw-clock" title="上课用时"></span>') + (o.extra || '') + (lean ? '<button type="button" class="cw-bb txt" data-a="auto" title="自动翻页：点一下换一档">' + AUTO_ICO + '<span class="cw-auto-t"></span></button>' : '<button type="button" class="cw-bb txt" data-a="score" title="小组计分板：哪一页都能用，分数一直留着">' + SB_ICO + '计分</button>') + '<button type="button" class="cw-bb" data-a="full" title="全屏">' + CW.ICO.full + '</button>' + (o.onExit ? '<button type="button" class="cw-bb" data-a="exit" title="退出（Esc）">' + CW.ICO.x + '</button>' : '') + '</div>' +
-      '<div class="cw-toc"></div><div class="cw-sb"></div></div>';
+      '<div class="cw-toc"></div><div class="cw-sb"></div>' + (o.onExit ? '<button type="button" class="cw-bb cw-back" data-a="exit" title="退出（Esc）">← 返回</button>' : '') + '</div>';
     var el = root.firstChild, box = el.querySelector('.cw-fit'), stage = el.querySelector('.cw-stage'), toc = el.querySelector('.cw-toc'), sbEl = el.querySelector('.cw-sb');
     /* 小组计分板：浮在右下角，换页不会丢；同一份课件退出再进来（没刷新页面）分数也还在 */
     var SBK = 'sb:' + (cw.title || ''), sb = SB_MEM[SBK] || (SB_MEM[SBK] = { on: false, n: 4, s: [0, 0, 0, 0, 0, 0], names: ['第一组', '第二组', '第三组', '第四组', '第五组', '第六组'] });
@@ -17882,6 +17885,8 @@ CW_PARTS.push(function (CW) {
     '.cw-bb{width:38px;height:38px;border-radius:10px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;opacity:.86}',
     '.cw-bb:hover{background:rgba(255,255,255,.14);opacity:1}.cw-bb:disabled{opacity:.28;cursor:default;background:none}',
     '.cw-bb.txt{width:auto;padding:0 12px;font-size:13.5px;gap:6px;display:inline-flex;align-items:center}.cw-bb.on{background:rgba(255,255,255,.18);opacity:1}',
+    '.cw-back{position:absolute;left:14px;top:14px;z-index:9;width:auto;height:40px;padding:0 16px;border-radius:11px;background:rgba(23,23,23,.7);display:inline-flex;align-items:center;gap:6px;font-size:14.5px;color:#fff;opacity:1}',
+    '.cw-back:hover{background:#171717}',
     '.cw-lean{background:#000}.cw-lean .cw-bar{position:absolute;left:0;right:0;bottom:0;z-index:7;transform:translateY(100%);transition:transform .25s;background:rgba(23,23,23,.92)}.cw-lean.show .cw-bar,.cw-lean .cw-bar:hover{transform:none}.cw-lean .cw-toc{inset:0}',
     '.cw-pg{min-width:58px;text-align:center;font-variant-numeric:tabular-nums;color:#d6d6d3}',
     '.cw-bt{margin-left:10px;color:#a9a9a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40vw}',
@@ -23979,6 +23984,9 @@ var MM_PRESETS = {
     { id: 'ark', name: '火山方舟 · 豆包 Seedream', base: 'https://ark.cn-beijing.volces.com/api/v3', model: 'doubao-seedream-5-5-261028', site: 'console.volcengine.com/ark', hint: '模型名填方舟控制台里的模型 ID（或推理接入点 ID），要先在控制台开通。按张计费，一张一两毛钱' },
     { id: 'zhipu', name: '智谱 · CogView / GLM-Image', base: 'https://open.bigmodel.cn/api/paas/v4', model: 'cogview-4-250304', site: 'open.bigmodel.cn', hint: 'cogview-3-flash 是免费模型' },
     { id: 'silicon', name: '硅基流动', base: 'https://api.siliconflow.cn/v1', model: 'Kwai-Kolors/Kolors', site: 'cloud.siliconflow.cn' },
+    { id: 'modelscope', name: '魔搭 ModelScope · Qwen-Image（异步，需中转）', base: 'https://api-inference.modelscope.cn/v1', model: 'Qwen/Qwen-Image', site: 'modelscope.cn', hint: '魔搭是异步任务制（提交拿 task_id 再轮询出图），且官方不允许网页直接带自定义头，要在本机跑 ai-proxy.js：接口地址写 http://127.0.0.1:8787/https://api-inference.modelscope.cn/v1 。模型填文生图模型 Qwen/Qwen-Image；带 Edit 的是改图模型，这里用不了' },
+    { id: 'modelscope', name: '魔搭 ModelScope · Qwen-Image（异步，需中转）', base: 'https://api-inference.modelscope.cn/v1', model: 'Qwen/Qwen-Image', site: 'modelscope.cn', hint: '魔搭是异步任务制（提交拿 task_id 再轮询出图），且官方不允许网页直接带自定义头，要在本机跑 ai-proxy.js：接口地址写 http://127.0.0.1:8787/https://api-inference.modelscope.cn/v1 。模型填文生图模型 Qwen/Qwen-Image；带 Edit 的是改图模型，这里用不了' },
+    { id: 'modelscope_ai', name: '魔搭 ModelScope 国际站 · Qwen-Image（异步，需中转）', base: 'https://api-inference.modelscope.ai/v1', model: 'Qwen/Qwen-Image', site: 'modelscope.ai', hint: 'Token 是国际站(modelscope.ai)的才用这个；国内站的 Token 要选上面那家(.cn)。同样要跑 ai-proxy.js 中转' },
     { id: 'openai', name: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-image-1', site: 'platform.openai.com' },
     { id: 'custom', name: '自定义（兼容 /images/generations 的接口）', base: '', model: '' }
   ],
@@ -24068,7 +24076,9 @@ var MM = {
   SIZES: { ark: { '16:9': '1920x1080', '4:3': '1856x1392', '1:1': '1600x1600' }, zhipu: { '16:9': '1344x768', '4:3': '1152x864', '1:1': '1024x1024' }, other: { '16:9': '1280x720', '4:3': '1024x768', '1:1': '1024x1024' } },
   /* 文生图：o = { prompt, size('16:9' | '4:3' | '1:1'), signal }，返回素材 id */
   img: function (o) {
-    var c = MM.eff('img'), fam = c.provider === 'ark' || /volces\.com/.test(c.base) ? 'ark' : c.provider === 'zhipu' || /bigmodel/.test(c.base) ? 'zhipu' : 'other', size = (MM.SIZES[fam][o.size] || MM.SIZES[fam]['4:3']);
+    var c = MM.eff('img');
+    if (c.provider === 'modelscope' || /modelscope\.(cn|ai)/i.test(c.base || '')) return mmScopeImg(o, c);
+    var fam = c.provider === 'ark' || /volces\.com/.test(c.base) ? 'ark' : c.provider === 'zhipu' || /bigmodel/.test(c.base) ? 'zhipu' : 'other', size = (MM.SIZES[fam][o.size] || MM.SIZES[fam]['4:3']);
     var body = { model: c.model, prompt: o.prompt, size: size, n: 1 };
     if (fam === 'ark') { body.response_format = 'b64_json'; body.watermark = false; delete body.n; if (/seedream-5/.test(c.model)) body.output_format = 'jpeg'; }   // 5 系列能直接出 JPEG：比 PNG 小七八倍，传回来快得多
     if (c.provider === 'silicon' || /siliconflow/.test(c.base)) { body.image_size = size; body.batch_size = 1; }
@@ -24187,8 +24197,8 @@ var ASSET = {
         r.onupgradeneeded = function () { var d = r.result; if (!d.objectStoreNames.contains('a')) d.createObjectStore('a'); if (!d.objectStoreNames.contains('hz')) d.createObjectStore('hz'); };
         r.onerror = done;
         r.onsuccess = function () {
-          ASSET.db = r.result; ASSET.ok = true;
-          try { var cur = ASSET.db.transaction('a', 'readonly').objectStore('a').openCursor(); cur.onsuccess = function () { var c = cur.result; if (c) { ASSET.reg(c.key, c.value); c.continue(); } else done(); }; cur.onerror = done; } catch (e) { done(); }
+          ASSET.idb = r.result; ASSET.ok = true;
+          try { var cur = ASSET.idb.transaction('a', 'readonly').objectStore('a').openCursor(); cur.onsuccess = function () { var c = cur.result; if (c) { ASSET.reg(c.key, c.value); c.continue(); } else done(); }; cur.onerror = done; } catch (e) { done(); }
         };
       } catch (e) { done(); }
     });
@@ -24197,15 +24207,15 @@ var ASSET = {
   put: function (blob, o, id) {
     o = o || {}; id = id || uid('as'); var rec = { blob: blob, kind: o.kind || (/^image/.test(blob.type) ? 'img' : /^video/.test(blob.type) ? 'video' : 'audio'), name: o.name || '', ai: o.ai ? 1 : 0, t: Date.now() };
     ASSET.reg(id, rec);
-    if (ASSET.ok) { try { ASSET.db.transaction('a', 'readwrite').objectStore('a').put(rec, id); } catch (e) { ASSET.mem[id] = rec; } } else ASSET.mem[id] = rec;
+    if (ASSET.ok) { try { ASSET.idb.transaction('a', 'readwrite').objectStore('a').put(rec, id); } catch (e) { ASSET.mem[id] = rec; } } else ASSET.mem[id] = rec;
     return id;
   },
   url: function (id) { return id && ASSET.urls[id] || ''; },
   has: function (id) { return !!(id && ASSET.urls[id]); },
-  del: function (id) { if (CW_MEDIA[id]) return; if (ASSET.urls[id]) try { URL.revokeObjectURL(ASSET.urls[id]); } catch (e) { } delete ASSET.urls[id]; delete ASSET.meta[id]; delete ASSET.mem[id]; if (ASSET.ok) try { ASSET.db.transaction('a', 'readwrite').objectStore('a').delete(id); } catch (e2) { } },
+  del: function (id) { if (CW_MEDIA[id]) return; if (ASSET.urls[id]) try { URL.revokeObjectURL(ASSET.urls[id]); } catch (e) { } delete ASSET.urls[id]; delete ASSET.meta[id]; delete ASSET.mem[id]; if (ASSET.ok) try { ASSET.idb.transaction('a', 'readwrite').objectStore('a').delete(id); } catch (e2) { } },
   blob: function (id) {
     if (ASSET.mem[id]) return Promise.resolve(ASSET.mem[id].blob);
-    return new Promise(function (res) { try { var q = ASSET.db.transaction('a', 'readonly').objectStore('a').get(id); q.onsuccess = function () { res(q.result ? q.result.blob : null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } });
+    return new Promise(function (res) { try { var q = ASSET.idb.transaction('a', 'readonly').objectStore('a').get(id); q.onsuccess = function () { res(q.result ? q.result.blob : null); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } });
   },
   dataURL: function (id) { return ASSET.blob(id).then(function (b) { if (!b) return ''; return new Promise(function (res) { var rd = new FileReader(); rd.onload = function () { res(String(rd.result)); }; rd.onerror = function () { res(''); }; rd.readAsDataURL(b); }); }); },
   /* 一份数据（课件的 scenes）里用到了哪些素材 */
@@ -24232,7 +24242,7 @@ var HZ = {
     if (HZ_BUILTIN[c]) return Promise.resolve(HZ_BUILTIN[c]);
     if (HZ.mem[c]) return Promise.resolve(HZ.mem[c]);
     if (!ASSET.ok) return Promise.resolve(null);
-    return new Promise(function (res) { try { var q = ASSET.db.transaction('hz', 'readonly').objectStore('hz').get(c); q.onsuccess = function () { var d = HZ.ok(q.result); if (d) HZ.mem[c] = d; res(d); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } });
+    return new Promise(function (res) { try { var q = ASSET.idb.transaction('hz', 'readonly').objectStore('hz').get(c); q.onsuccess = function () { var d = HZ.ok(q.result); if (d) HZ.mem[c] = d; res(d); }; q.onerror = function () { res(null); }; } catch (e) { res(null); } });
   },
   get: function (c, force) {
     return HZ.local(c).then(function (d) {
@@ -24241,7 +24251,7 @@ var HZ = {
       function next() {
         if (i >= HZ.SRC.length) { HZ.miss[c] = 1; return null; }
         var ctrl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, 7000);
-        return fetch(HZ.SRC[i++] + encodeURIComponent(c) + '.json', ctrl ? { signal: ctrl.signal } : {}).then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { var d2 = HZ.ok(j); if (!d2) throw new Error('x'); HZ.mem[c] = d2; delete HZ.miss[c]; if (ASSET.ok) try { ASSET.db.transaction('hz', 'readwrite').objectStore('hz').put(d2, c); } catch (e) { } return d2; }).catch(function () { clearTimeout(tm); return next(); });
+        return fetch(HZ.SRC[i++] + encodeURIComponent(c) + '.json', ctrl ? { signal: ctrl.signal } : {}).then(function (r) { clearTimeout(tm); if (!r.ok) throw new Error('x'); return r.json(); }).then(function (j) { var d2 = HZ.ok(j); if (!d2) throw new Error('x'); HZ.mem[c] = d2; delete HZ.miss[c]; if (ASSET.ok) try { ASSET.idb.transaction('hz', 'readwrite').objectStore('hz').put(d2, c); } catch (e) { } return d2; }).catch(function () { clearTimeout(tm); return next(); });
       }
       return next();
     });
@@ -24468,7 +24478,7 @@ UI.chg['ck-import'] = function (el) {
   rd.onload = function () {
     try {
       var d = JSON.parse(rd.result); if (!d || d.app !== 'bzr-cw' || !d.cw || !Array.isArray(d.cw.scenes)) throw new Error('x');
-      ASSET.unpack(d.assets); if (d.hz && ASSET.ok) Object.keys(d.hz).forEach(function (k) { if (HZ.ok(d.hz[k])) { HZ.mem[k] = d.hz[k]; try { ASSET.db.transaction('hz', 'readwrite').objectStore('hz').put(d.hz[k], k); } catch (e) { } } });
+      ASSET.unpack(d.assets); if (d.hz && ASSET.ok) Object.keys(d.hz).forEach(function (k) { if (HZ.ok(d.hz[k])) { HZ.mem[k] = d.hz[k]; try { ASSET.idb.transaction('hz', 'readwrite').objectStore('hz').put(d.hz[k], k); } catch (e) { } } });
       var c = d.cw; c.id = uid('cw'); c.ut = Date.now(); delete c.prepId; S.cw.push(c); cwMigrate(S); save(); CK.tab = 'mine'; UI.go('cw'); UI.toast('已导入「' + c.title + '」');
     } catch (e) { UI.toast('这不是课件包文件（要用「导出课件包」导出来的 .json）'); }
   };
@@ -26108,6 +26118,34 @@ UI.inp['set'] = function (el) {
   setPath(path, v); save();
   if (/teacher\.name|teacher\.subject/.test(path)) UI.refreshSide();
 };
+/* 我的模型：常用模型存下来，一点就切 */
+function aipPanelHTML() {
+  var st = S.settings, list = st.aiProfiles || [], cur = st.ai || {};
+  var h = '<div class="panel set-sec"><div class="panel-title">我的模型（可添加多个）</div>' +
+    '<div class="panel-sub">把常用的模型存下来，换模型一点就切。不同厂商、同一家接口下的不同模型，都能各存一条。</div>';
+  if (!list.length) {
+    h += '<div class="muted" style="font-size:12.5px;margin:0 0 10px">还没有保存的模型。先在下面填好服务商、接口地址、模型名和 Key，再点「存为我的模型」。</div>';
+  } else {
+    h += '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">';
+    list.forEach(function (p, i) {
+      var on = p.provider === cur.provider && String(p.base || '') === String(cur.base || '') && String(p.model || '') === String(cur.model || '');
+      h += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border:1px solid #e3e6ef;border-radius:10px">' +
+        '<b style="font-size:13px">' + esc(p.name || p.model || '未命名') + '</b>' +
+        '<span class="muted" style="font-size:12px">' + esc(presetOf(p.provider).name.replace(/（.*）/, '') + ' · ' + (p.model || '')) + (p.vmodel ? ' · 识图 ' + esc(p.vmodel) : '') + '</span>' +
+        '<span style="flex:1 1 auto"></span>' +
+        (on ? '<span style="font-size:12px;color:#1a7f4b">使用中</span>'
+            : '<button class="btn btn-light btn-xs" data-act="aip-use" data-i="' + i + '">用这个</button>') +
+        '<button class="btn btn-xs" data-act="aip-del" data-i="' + i + '" style="color:#b42318;background:transparent">删除</button>' +
+        '</div>';
+    });
+    h += '</div>';
+  }
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+    '<input class="inp" id="aipName" placeholder="给它起个名，如：豆包·数学出题" maxlength="20" style="width:230px;height:34px">' +
+    '<button class="btn btn-light btn-sm" data-act="aip-save">存为我的模型（按当前配置）</button></div>' +
+    '<div class="hint" style="margin-top:8px">存的是当前正在用的服务商、接口地址、模型名、识图模型和 Key。换机器时 Key 要重填一次，Key 不会写进资料库表。</div></div>';
+  return h;
+}
 function renderSetBody() {
   var st = S.settings, h = '', el = $('#setBody'); if (!el) return;
   if (SetP.sec === 'profile') {
@@ -26169,6 +26207,7 @@ function renderSetBody() {
   } else if (SetP.sec === 'ai') {
     var a = st.ai, pr = presetOf(a.provider);
     /* 默认只有一个 API 要填；课件用的图像、语音、视频跟着它走。要给它们另配一家，点「分别配置」再进去 */
+    h += aipPanelHTML();
     if (SetP.mm) h += mmAdvHTML(SetP.mm); else
     h += '<div class="panel set-sec"><div class="panel-title">AI 设置</div><div class="panel-sub">填一个 API Key 就能在工作台里直接生成。不配置也能用：生成时会给你一段提示词，复制到豆包、DeepSeek 等网页版即可。</div>' + mmHintHTML() +
       '<div class="field"><label>服务商</label><select class="sel" data-chg="ai-provider">' + AI_PRESETS.map(function (p) { return '<option value="' + p.id + '"' + (a.provider === p.id ? ' selected' : '') + '>' + p.name + '</option>'; }).join('') + '</select>' +
@@ -26290,6 +26329,38 @@ UI.chg['ai-provider'] = function (el) {
   a.provider = p.id; if (p.id !== 'custom') { a.base = p.base; a.model = p.model; a.vmodel = p.vmodel || ''; }
   save(); renderSetBody();
 };
+UI.act['aip-save'] = function () {
+  var a = S.settings.ai;
+  if (!a.base || !a.model) { UI.toast('先把接口地址和模型名填好，再存为我的模型'); return; }
+  var inp = $('#aipName'), name = inp ? String(inp.value || '').replace(/\s+/g, ' ').trim() : '';
+  if (!name) name = String(a.model).slice(0, 20);
+  if (!Array.isArray(S.settings.aiProfiles)) S.settings.aiProfiles = [];
+  var dup = -1;
+  S.settings.aiProfiles.forEach(function (p, i) { if (p && p.name === name) dup = i; });
+  var item = { id: 'ap' + Date.now(), name: name.slice(0, 20), provider: a.provider, base: a.base, key: a.key || '', model: a.model, vmodel: a.vmodel || '', temp: a.temp, mask: a.mask, at: Date.now() };
+  if (dup >= 0) { item.id = S.settings.aiProfiles[dup].id || item.id; S.settings.aiProfiles[dup] = item; }
+  else S.settings.aiProfiles.push(item);
+  save(true); renderSetBody();
+  UI.toast('已存为我的模型：' + name);
+};
+UI.act['aip-use'] = function (el) {
+  var i = +el.getAttribute('data-i'), p = (S.settings.aiProfiles || [])[i];
+  if (!p) return;
+  var a = S.settings.ai;
+  a.provider = p.provider; a.base = p.base; a.model = p.model; a.vmodel = p.vmodel || '';
+  if (p.key) a.key = p.key;
+  if (p.temp !== undefined && p.temp !== null && p.temp !== '') a.temp = p.temp;
+  save(true); renderSetBody();
+  UI.toast('已切换到「' + (p.name || p.model) + '」');
+};
+UI.act['aip-del'] = function (el) {
+  var i = +el.getAttribute('data-i'), list = S.settings.aiProfiles || [];
+  if (!list[i]) return;
+  var n = list[i].name || list[i].model;
+  list.splice(i, 1);
+  save(true); renderSetBody();
+  UI.toast('已删除「' + n + '」');
+};
 UI.act['ai-key-eye'] = function () { var k = $('#aiKey'); k.type = k.type === 'password' ? 'text' : 'password'; };
 UI.act['ai-test'] = function () {
   var r = $('#aiTestRes');
@@ -26383,6 +26454,70 @@ function mmAdvHTML(kind) {
 }
 UI.act['mm-tab'] = function (el) { SetP.mm = el.getAttribute('data-k'); renderSetBody(); var pg = $('#main .page'); if (pg) pg.scrollTop = 0; };
 function mmInp(kind, key, val, ph, type) { return '<input class="inp' + (type === 'password' ? ' num' : '') + '" ' + (type ? 'type="' + type + '" ' : '') + 'value="' + esc(val == null ? '' : val) + '" placeholder="' + esc(ph || '') + '" data-inp="set" data-path="mm.' + kind + '.' + key + '" autocomplete="off">'; }
+/* ===== 魔搭 ModelScope 生图适配：异步任务制（提交拿 task_id → 轮询 /tasks/{id} 取 output_images） =====
+   注意：魔搭的 CORS 不放行 X-ModelScope-Async-Mode 这个自定义头（官方 by design），
+   所以浏览器里直连会被预检拦下，必须走本机/云端中转（ai-proxy.js、Worker）。 */
+function mmScopeImg(o, c) {
+  var base = String(c.base || '').replace(/\/+$/, '');
+  var key = MM.key('img');
+  var model = String(c.model || '').trim();
+  if (!model) return Promise.reject(MM.err('还没填图片模型：魔搭填文生图模型 Qwen/Qwen-Image'));
+  if (/edit/i.test(model)) return Promise.reject(MM.err('「' + model + '」是图像编辑模型，必须带原图；这里「AI 生成图片」是文生图，请把模型改成 Qwen/Qwen-Image'));
+  var SZ = { '16:9': '1664x928', '4:3': '1472x1140', '1:1': '1024x1024' };
+  var size = SZ[o.size] || SZ['4:3'];
+  var hd = { 'Content-Type': 'application/json', 'X-ModelScope-Async-Mode': 'true' };
+  if (key) hd.Authorization = 'Bearer ' + key;
+  return fetch(base + '/images/generations', { method: 'POST', headers: hd, signal: o.signal, body: JSON.stringify({ model: model, prompt: o.prompt, size: size }) })
+    .then(function (res) {
+      if (!res.ok) return res.text().then(function (t) {
+        if (res.status === 401 || res.status === 403) {
+          var alt = /modelscope\.cn/i.test(base) ? base.replace(/modelscope\.cn/i, 'modelscope.ai')
+            : (/modelscope\.ai/i.test(base) ? base.replace(/modelscope\.ai/i, 'modelscope.cn') : '');
+          if (alt && !c.__altTried) { var c2 = {}, kk; for (kk in c) { if (Object.prototype.hasOwnProperty.call(c, kk)) c2[kk] = c[kk]; } c2.base = alt; c2.__altTried = true; return mmScopeImg(o, c2); }
+          throw MM.err('魔搭认证失败（' + res.status + '）：这个 Token 不属于当前站点。国内站 Token 用 api-inference.modelscope.cn，国际站 Token 用 api-inference.modelscope.ai——把接口地址里的域名换一下再试。', { status: res.status });
+        }
+        throw MM.err('魔搭返回了错误（' + res.status + '）：' + String(t || '').slice(0, 220), { status: res.status });
+      });
+      return res.json();
+    }, function (e) {
+      if (e && e.name === 'AbortError') throw MM.err('已停止', { abort: true });
+      throw MM.err('连不上魔搭接口。若是浏览器拦下（跨域），请在本机运行 ai-proxy.js，并把接口地址改成 http://127.0.0.1:8787/ 加原地址（魔搭不允许网页直接带 X-ModelScope-Async-Mode 头，这是官方限制）。');
+    })
+    .then(function (j) {
+      if (j && j.task_id) return mmScopePoll(base, key, j.task_id, o).then(function (url) { return MM.fetchBlob('img', url); });
+      var d = j && j.data && j.data[0];
+      if (d && d.b64_json) return mmB64Blob(d.b64_json, 'image/png');
+      if (d && d.url) return MM.fetchBlob('img', d.url);
+      throw MM.err('魔搭没返回 task_id，也没给图片：' + JSON.stringify(j).slice(0, 220));
+    })
+    .then(function (blob) { return mmJpeg(blob, 1920, 0.88); })
+    .then(function (blob) { return ASSET.put(blob, { kind: 'img', name: String(o.prompt).slice(0, 30), ai: 1 }); });
+}
+function mmScopePoll(base, key, taskId, o) {
+  var n = 0, MAX = 90;   /* 90 次 × 4 秒 ≈ 6 分钟 */
+  return new Promise(function (resolve, reject) {
+    function tick() {
+      if (o.signal && o.signal.aborted) { reject(MM.err('已停止', { abort: true })); return; }
+      var hd = { 'X-ModelScope-Task-Type': 'image_generation' };
+      if (key) hd.Authorization = 'Bearer ' + key;
+      fetch(base + '/tasks/' + encodeURIComponent(taskId), { headers: hd, signal: o.signal }).then(function (res) {
+        if (!res.ok) return res.text().then(function (t) { throw MM.err('查询魔搭任务失败（' + res.status + '）：' + String(t || '').slice(0, 160), { status: res.status }); });
+        return res.json();
+      }).then(function (j) {
+        var st = j && j.task_status;
+        if (st === 'SUCCEED') {
+          var u = j.output_images && j.output_images[0];
+          if (!u) { reject(MM.err('魔搭任务成功但没给图片地址')); return; }
+          resolve(u); return;
+        }
+        if (st === 'FAILED') { reject(MM.err('魔搭生图失败：' + String(j && (j.message || j.error || '') || '').slice(0, 200))); return; }
+        if (++n >= MAX) { reject(MM.err('魔搭排队超过 6 分钟还没出图，稍后再试')); return; }
+        setTimeout(tick, 4000);
+      }).catch(function (e) { reject(e && e.isMM ? e : MM.err('轮询魔搭任务出错：' + (e && e.message || e))); });
+    }
+    tick();
+  });
+}
 function mmSetHTML(kind) {
   var c = S.settings.mm[kind], K = MM_KINDS.filter(function (x) { return x[0] === kind; })[0], main = c.provider === 'main', pr = main ? {} : mmPreset(kind, c.provider), br = c.provider === 'browser', a = S.settings.ai;
   var e = MM.eff(kind), st = MM.state(kind), fp = main ? mmFollow(kind, e.fam) : null, api = esc(presetOf(a.provider).name.replace(/（.*）/, '')), same = !main && !c.key && c.base && mmHost(c.base) === mmHost(a.base) && a.key;
@@ -26501,6 +26636,286 @@ window.addEventListener('hashchange', function () {
 });
 boot();
 
+</script>
+<script data-page-node-id="8KYuwOgIVf6galowwVwhZl" data-pnid-children="TIWnjaNodNulHtwmEbRy6v" id="wb-datasync">
+/* ===== 资料库数据表同步 · 资料库数据表版 v1 ===== */
+(function () {
+  'use strict';
+  var SP = (typeof window.__SMART_PAGE__ !== 'undefined' && window.__SMART_PAGE__) || null;
+  var db = (SP && SP.database) ? SP.database : null;
+  var DATABASE_ID = 'vKn7G7CjlgBbMg8lciRkfn';
+  var KEY = window.STORE_KEY || 'bzr-workbench-v2';
+  var MKEY = 'bzr-workbench-sync';
+  var NAMES = {
+    settings: '设置（学期/作息/成绩线/AI）', classes: '班级与学生名册', tt: '我的课表', changes: '调课记录',
+    units: '教学进度', prog: '教学进度完成', hw: '作业', exams: '考试与成绩', points: '积分',
+    todos: '待办事项', chats: '家校沟通', attendance: '考勤', records: '课堂点评', ctt: '班级课表',
+    duty: '值日表', qb: '题库', papers: '试卷', marks: '阅卷记录', kb: '知识库', prep: '备课',
+    cw: '互动课件', honor: '成果与荣誉'
+  };
+  var SKIP = {};
+
+  var rows = {};            /* 标识 -> {id, rev, json} */
+  var syncing = false, dirty = false, timer = null, ready = false;
+  var wrapEl = null, badgeEl = null, panelEl = null, statEl = null, txtEl = null;
+
+  function meta() { try { return JSON.parse(window.localStorage.getItem(MKEY) || '{}'); } catch (e) { return {}; } }
+  function setMeta(m) { try { window.localStorage.setItem(MKEY, JSON.stringify(m)); } catch (e) { } }
+  function cur() { return window.S; }
+
+  /* ---------- 只上云不含 Key 的副本 ---------- */
+  function stripSettings(st) {
+    var o = {}, k;
+    for (k in st) { if (Object.prototype.hasOwnProperty.call(st, k)) o[k] = st[k]; }
+    if (o.ai) { o.ai = JSON.parse(JSON.stringify(o.ai)); o.ai.key = ''; }
+    if (o.mm) {
+      o.mm = JSON.parse(JSON.stringify(o.mm));
+      ['img', 'tts', 'asr', 'video'].forEach(function (x) { if (o.mm[x]) o.mm[x].key = ''; });
+    }
+    if (o.aiProfiles && o.aiProfiles.length) {
+      o.aiProfiles = JSON.parse(JSON.stringify(o.aiProfiles));
+      o.aiProfiles.forEach(function (p) { if (p) p.key = ''; });
+    }
+    return o;
+  }
+
+  function blocks() {
+    var S = cur(), out = [];
+    if (!S) return out;
+    Object.keys(S).forEach(function (k) {
+      if (SKIP[k]) return;
+      var v = S[k];
+      if (v === undefined) return;
+      var json;
+      try { json = (k === 'settings') ? JSON.stringify(stripSettings(v)) : JSON.stringify(v); } catch (e) { return; }
+      if (json === undefined) return;
+      out.push({ k: k, name: NAMES[k] || k, json: json });
+    });
+    return out;
+  }
+
+  function rebuild(list) {
+    rows = {};
+    (list || []).forEach(function (r) {
+      var k = r['标识'];
+      if (!k) return;
+      rows[k] = { id: r._id, rev: +r['修订'] || 0, json: r['数据'] == null ? '' : String(r['数据']) };
+    });
+  }
+
+  function fetchAll(cb) {
+    if (!db) { cb(null); return; }
+    var acc = [], guard = 0;
+    function step(cursor) {
+      if (guard++ > 60) { cb(acc); return; }
+      db.query({ databaseId: DATABASE_ID, pageSize: 200, startCursor: cursor }).then(function (r) {
+        acc = acc.concat((r && r.results) || []);
+        var nx = r && r.nextCursor;
+        if (r && r.hasMore && nx && nx !== cursor && (r.results || []).length) step(nx);
+        else cb(acc);
+      }).catch(function (e) { console.error('[sync] 读取失败', e); cb(null); });
+    }
+    step(undefined);
+  }
+
+  /* ---------- 本机 Key 不上云：拉下来后把本机已有的 Key 补回去 ---------- */
+  function mergeSecrets(st, local) {
+    if (!st || !st.settings || !local || !local.settings) return;
+    var ls = local.settings, ai = st.settings.ai = st.settings.ai || {};
+    if (!ai.key && ls.ai && ls.ai.key) ai.key = ls.ai.key;
+    if (ls.mm) {
+      st.settings.mm = st.settings.mm || {};
+      Object.keys(ls.mm).forEach(function (kd) {
+        var c = st.settings.mm[kd], o = ls.mm[kd];
+        if (c && o && !c.key && o.key) c.key = o.key;
+      });
+    }
+    if (st.settings.aiProfiles && st.settings.aiProfiles.length && ls.aiProfiles && ls.aiProfiles.length) {
+      st.settings.aiProfiles.forEach(function (p) {
+        if (!p || p.key) return;
+        for (var i = 0; i < ls.aiProfiles.length; i++) {
+          var q = ls.aiProfiles[i];
+          if (q && q.id === p.id && q.key) { p.key = q.key; break; }
+        }
+      });
+    }
+  }
+
+  /* ---------- 界面：右下角同步徽标 ---------- */
+  function tone(t) {
+    return { ok: '#1a7f4b', busy: '#9a6a00', off: '#6b7280', err: '#b42318' }[t || 'ok'] || '#1a7f4b';
+  }
+  function badge(text, t) {
+    if (!badgeEl) return;
+    txtEl.textContent = text;
+    badgeEl.style.color = tone(t);
+    badgeEl.style.borderColor = t === 'off' ? '#dfe3ec' : tone(t);
+  }
+  function stat(s) { if (statEl) statEl.textContent = s || ''; }
+
+  function buildUI() {
+    if (wrapEl || !document.body) return;
+    wrapEl = document.createElement('div');
+    wrapEl.id = 'wbSyncWrap';
+    wrapEl.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:9998;text-align:right;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;';
+
+    panelEl = document.createElement('div');
+    panelEl.style.cssText = 'display:none;margin-bottom:8px;padding:12px 14px;background:#fff;border:1px solid #e3e6ef;border-radius:12px;box-shadow:0 8px 28px rgba(20,30,60,.14);text-align:left;max-width:280px;';
+    panelEl.innerHTML =
+      '<div style="font-size:13px;font-weight:700;color:#1f2430">资料库同步</div>' +
+      '<div id="wbSyncStat" data-sp-bindable="database" data-sp-database-id="vKn7G7CjlgBbMg8lciRkfn" style="margin-top:6px;font-size:12px;line-height:1.6;color:#5b6474">正在连接资料库…</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">' +
+      '<button type="button" id="wbSyncNow" style="cursor:pointer;border:1px solid #d9deea;background:#f7f8fc;border-radius:8px;padding:0 10px;height:34px;font-size:12px;color:#1f2430">立即同步</button>' +
+      '<button type="button" id="wbSyncPull" style="cursor:pointer;border:1px solid #d9deea;background:#f7f8fc;border-radius:8px;padding:0 10px;height:34px;font-size:12px;color:#1f2430">从云端拉取</button>' +
+      '</div>' +
+      '<div style="margin-top:8px;font-size:11.5px;line-height:1.6;color:#8a92a4">数据存在资料库数据表《工作台数据块》里，一台改、另一台开就能看到。API Key 只留本机，不写进表。</div>';
+
+    badgeEl = document.createElement('button');
+    badgeEl.type = 'button';
+    badgeEl.style.cssText = 'cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #cfe0d5;background:#fff;font-size:12px;color:#1a7f4b;box-shadow:0 2px 10px rgba(20,30,60,.10);';
+    var dot = document.createElement('span');
+    dot.style.cssText = 'width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;';
+    txtEl = document.createElement('span');
+    txtEl.textContent = '连接资料库…';
+    badgeEl.appendChild(dot);
+    badgeEl.appendChild(txtEl);
+    badgeEl.onclick = function () { panelEl.style.display = panelEl.style.display === 'none' ? 'block' : 'none'; };
+
+    wrapEl.appendChild(panelEl);
+    wrapEl.appendChild(badgeEl);
+    document.body.appendChild(wrapEl);
+    statEl = document.getElementById('wbSyncStat');
+
+    document.getElementById('wbSyncNow').onclick = function () { push(true); };
+    document.getElementById('wbSyncPull').onclick = function () {
+      stat('正在从云端读取…');
+      fetchAll(function (list) {
+        if (!list) { stat('读取失败，稍后再试'); return; }
+        rebuild(list);
+        if (!list.length) { stat('云端还没有数据'); return; }
+        pullApply();
+      });
+    };
+  }
+
+  /* ---------- 推送到资料库 ---------- */
+  function push(force) {
+    var S = cur();
+    if (!db || !S) return;
+    if (syncing) { dirty = true; return; }
+    var bs = blocks();
+    if (!bs.length) return;
+    var changed = [];
+    bs.forEach(function (b) { var r = rows[b.k]; if (!r || r.json !== b.json) changed.push(b); });
+    if (!changed.length) { badge('已同步', 'ok'); return; }
+    syncing = true;
+    badge('同步中…', 'busy');
+    var i = 0;
+    function next() {
+      if (i >= changed.length) { finish(); return; }
+      var b = changed[i++];
+      if (b.json.length > 900000) { console.warn('[sync] 模块过大未同步：' + b.k); next(); return; }
+      var prev = rows[b.k], rev = prev ? (prev.rev || 0) + 1 : 1;
+      var props = { '数据': { text: b.json }, '时间': { date: new Date().toISOString() }, '修订': { number: rev } };
+      var p;
+      try {
+        if (prev && prev.id) p = db.updateRecord({ databaseId: DATABASE_ID, recordId: prev.id, properties: props });
+        else {
+          props['标识'] = { text: b.k };
+          props['模块'] = { text: b.name };
+          p = db.addRecord({ databaseId: DATABASE_ID, properties: props });
+        }
+      } catch (e) { console.error('[sync] 写入异常', e); syncing = false; badge('同步失败', 'err'); return; }
+      p.then(function () { next(); }).catch(function (e) {
+        console.error('[sync] 写入失败', e);
+        syncing = false; dirty = false;
+        badge('同步失败', 'err');
+        stat('最近一次写入失败，数据仍在本机，稍后会自动重试');
+        timer = setTimeout(function () { push(); }, 8000);
+      });
+    }
+    function finish() {
+      fetchAll(function (list) {
+        if (list) rebuild(list);
+        syncing = false;
+        var wasDirty = dirty; dirty = false;
+        var m = meta(); m.localAt = Date.now(); m.pushedAt = Date.now(); setMeta(m);
+        badge('已同步', 'ok');
+        var n = list ? list.length : 0;
+        stat('已同步 · 云端 ' + n + ' 个模块 · ' + new Date().toLocaleString());
+        if (wasDirty) push();
+      });
+    }
+    next();
+  }
+
+  /* ---------- 从云端拉回（覆盖本机后重载） ---------- */
+  function pullApply() {
+    var st = {};
+    Object.keys(rows).forEach(function (k) {
+      try { st[k] = JSON.parse(rows[k].json); } catch (e) { }
+    });
+    if (!Object.keys(st).length) { stat('云端数据为空'); return; }
+    var local = null;
+    try { local = JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e) { }
+    mergeSecrets(st, local);
+    st.settings = st.settings || {};
+    st.settings.onboarded = true;
+    try { window.localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { stat('本机写入失败'); return; }
+    var m = meta(); m.localAt = Date.now(); m.pulledAt = Date.now(); setMeta(m);
+    stat('已拉取，正在刷新…');
+    location.reload();
+  }
+
+  /* ---------- 启动 ---------- */
+  function init() {
+    buildUI();
+    if (!db) { badge('本地模式', 'off'); stat('未检测到资料库连接，数据仍存在这台电脑的浏览器里（本地模式）'); return; }
+    badge('读取云端…', 'busy');
+    fetchAll(function (list) {
+      if (!list) { badge('离线·本地', 'off'); stat('连不上资料库，已切回本地模式'); return; }
+      rebuild(list);
+      ready = true;
+      var cloudAt = 0;
+      list.forEach(function (r) { var t = r['时间'] ? Date.parse(r['时间']) : 0; if (t > cloudAt) cloudAt = t; });
+      var m = meta(), localAt = m.localAt || 0;
+      var S = cur();
+      if (!list.length) {
+        if (S && S.settings && S.settings.onboarded) { push(true); }
+        else { badge('已连接', 'ok'); stat('云端还没有数据'); }
+        return;
+      }
+      if (cloudAt > localAt) { pullApply(); return; }
+      if (localAt > cloudAt) { push(true); return; }
+      badge('已同步', 'ok');
+      stat('已同步 · 云端 ' + list.length + ' 个模块' + (m.pushedAt ? ' · ' + new Date(m.pushedAt).toLocaleString() : ''));
+    });
+  }
+
+  /* 每次保存都记一笔，并把改动推到资料库（1.5 秒防抖） */
+  function markDirty() {
+    if (!db) return;
+    var m = meta(); m.localAt = Date.now(); setMeta(m);
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () { push(); }, 1500);
+  }
+  function hookSave() {
+    var orig = window.save;
+    if (typeof orig !== 'function' || orig.__wbSync) return;
+    var wrapped = function () { var r = orig.apply(this, arguments); try { markDirty(); } catch (e) { } return r; };
+    wrapped.__wbSync = true;
+    window.save = wrapped;
+  }
+
+  function start() {
+    buildUI();
+    hookSave();
+    setTimeout(init, 80);
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && db && ready) push(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
 </script>
 </body>
 </html>

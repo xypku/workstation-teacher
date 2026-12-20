@@ -20,9 +20,11 @@ var PORT = +(process.env.PORT || 8787);
 var SKIP = { host: 1, origin: 1, referer: 1, connection: 1, 'content-length': 1 };
 
 http.createServer(function (req, res) {
+  console.log('[' + new Date().toLocaleTimeString() + '] ' + req.method + ' ' + String(req.url).slice(0, 110));
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Private-Network', 'true');
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
 
   var target = decodeURIComponent(req.url.slice(1));
@@ -46,6 +48,7 @@ http.createServer(function (req, res) {
       var h = {};
       Object.keys(r.headers).forEach(function (k) { if (k.indexOf('access-control-') !== 0) h[k] = r.headers[k]; });
       h['Access-Control-Allow-Origin'] = '*';
+      h['Access-Control-Allow-Private-Network'] = 'true';
       res.writeHead(r.statusCode || 502, h);
       r.pipe(res);
     });
