@@ -2,6 +2,31 @@
 
 > 原名「班主任工作台」。从 2.0 起并入了「任课教师工作台」，改名为「教师班主任工作台」。
 
+## v6.1.1-xypku（2026-12-22）
+
+新增「蚂蚁数科 MaaS」接入（[maas.antdigital.com](https://maas.antdigital.com)）。
+
+### 主模型 / 识图模型
+
+- AI 设置 → 服务商新增一项 **蚂蚁数科 MaaS（maas.antdigital.com）**：base `https://maas-api.antdigital.com/v1`，默认模型 `qwen3.7-plus`（支持看图，拍照批改可直接用）。
+- 该接口是 OpenAI 兼容的（`/v1/chat/completions`、`/v1/models`），`Authorization: Bearer <API Key>`。
+- 请求体自动带 `enable_thinking: false`（与通义同系的混合思考模型，避免思考把输出额度吃光）。
+- 家族识别（决定这一个 Key 还能调哪些模型）能识别 `antdigital.com` 域名，包括带 https 中转前缀的写法。
+
+### 生图模型
+
+- 分别配置 → 图片 → 新增 **蚂蚁数科 MaaS · Qwen-Image**，默认 `qwen-image-2.0`。
+- 尺寸自动换成 Qwen-Image 支持的档位：16:9 → 1664x928、4:3 → 1472x1140、1:1 → 1328x1328。
+
+### 跨域说明（重要）
+
+- 蚂蚁数科官方接口的 CORS 预检不放行浏览器直接调用，需加一层中转：
+  - 本机：`node ai-proxy.js` 后把地址写成 `http://127.0.0.1:8787/https://maas-api.antdigital.com/v1`（仅本机可用）
+  - 多设备：用自备的 https 中转，地址写成 `https://你的中转地址/https://maas-api.antdigital.com/v1`
+- 「设置 → AI 设置 → 连不上？」面板已补上这段说明。
+
+> 许可与上游一致（非商业许可），本改造版同样仅供个人教学使用。
+
 ## v6.1.0-xypku（2026-12-20）
 
 基于 v6.0.0 的本地改造版，只改「存数据」和「AI 配置」两处，不动原有教学功能。

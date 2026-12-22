@@ -12138,6 +12138,7 @@ var AI_PRESETS = [
   { id: 'openai', name: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini', site: 'platform.openai.com' },
   { id: 'claude', name: 'Claude（Anthropic）', base: 'https://api.anthropic.com/v1', model: 'claude-sonnet-5-5', site: 'console.anthropic.com' },
   { id: 'ollama', name: 'Ollama 本地模型', base: 'http://localhost:11434/v1', model: 'qwen2.5:7b', vmodel: 'qwen2.5vl:7b', site: 'ollama.com', hint: '本地运行无需 Key；需设置环境变量 OLLAMA_ORIGINS=* 允许网页访问' },
+  { id: 'antmaas', name: '蚂蚁数科 MaaS（maas.antdigital.com）', base: 'https://maas-api.antdigital.com/v1', model: 'qwen3.7-plus', vmodel: 'qwen3.7-plus', site: 'maas.antdigital.com', hint: '在 MaaS 控制台创建 API Key；接口是 OpenAI 兼容的。默认模型 qwen3.7-plus 支持看图（拍照批改可直接用）。注意：官网接口不允许网页直接跨域调用，请把接口地址写成「https://你的https中转/https://maas-api.antdigital.com/v1」（和魔搭用同一个中转即可）' },
   { id: 'custom', name: '自定义（OpenAI 兼容接口）', base: '', model: '', site: '', hint: '任何兼容 /chat/completions 的服务都可以，比如 one-api、new-api 中转' }
 ];
 function presetOf(id) { for (var i = 0; i < AI_PRESETS.length; i++) if (AI_PRESETS[i].id === id) return AI_PRESETS[i]; return AI_PRESETS[AI_PRESETS.length - 1]; }
@@ -12229,6 +12230,7 @@ var AIC = {
     if (AIC.ntBad) return {};
     if (/deepseek\.com|bigmodel\.cn|volces\.com|moonshot\./.test(b) || (pv === 'deepseek' || pv === 'glm' || pv === 'doubao' || pv === 'kimi') && !/localhost|127\.0\.0\.1:(?!8787)/.test(b)) return { thinking: { type: 'disabled' } };
     if (/dashscope|aliyuncs\.com|siliconflow/.test(b) || pv === 'qwen' || pv === 'silicon') return { enable_thinking: false };
+    if (/antdigital\.com/.test(b) || pv === 'antmaas') return { enable_thinking: false };
     return {};
   },
   /* 这家服务的「深度思考」能不能关：能关的，对话框旁边才给开关 */
@@ -23987,6 +23989,7 @@ var MM_PRESETS = {
     { id: 'modelscope', name: '魔搭 ModelScope · Qwen-Image（异步，需中转）', base: 'https://api-inference.modelscope.cn/v1', model: 'Qwen/Qwen-Image', site: 'modelscope.cn', hint: '魔搭是异步任务制（提交拿 task_id 再轮询出图），且官方不允许网页直接带自定义头，要在本机跑 ai-proxy.js：接口地址写 http://127.0.0.1:8787/https://api-inference.modelscope.cn/v1 。模型填文生图模型 Qwen/Qwen-Image；带 Edit 的是改图模型，这里用不了' },
     { id: 'modelscope', name: '魔搭 ModelScope · Qwen-Image（异步，需中转）', base: 'https://api-inference.modelscope.cn/v1', model: 'Qwen/Qwen-Image', site: 'modelscope.cn', hint: '魔搭是异步任务制（提交拿 task_id 再轮询出图），且官方不允许网页直接带自定义头，要在本机跑 ai-proxy.js：接口地址写 http://127.0.0.1:8787/https://api-inference.modelscope.cn/v1 。模型填文生图模型 Qwen/Qwen-Image；带 Edit 的是改图模型，这里用不了' },
     { id: 'modelscope_ai', name: '魔搭 ModelScope 国际站 · Qwen-Image（异步，需中转）', base: 'https://api-inference.modelscope.ai/v1', model: 'Qwen/Qwen-Image', site: 'modelscope.ai', hint: 'Token 是国际站(modelscope.ai)的才用这个；国内站的 Token 要选上面那家(.cn)。同样要跑 ai-proxy.js 中转' },
+    { id: 'antmaas', name: '蚂蚁数科 MaaS · Qwen-Image', base: 'https://maas-api.antdigital.com/v1', model: 'qwen-image-2.0', site: 'maas.antdigital.com', hint: '模型填控制台里的图像模型（如 qwen-image-2.0 / qwen-image-plus / qwen-image-max）；尺寸会自动换成它支持的档位。同样要把接口地址写成「https://你的https中转/https://maas-api.antdigital.com/v1」' },
     { id: 'openai', name: 'OpenAI', base: 'https://api.openai.com/v1', model: 'gpt-image-1', site: 'platform.openai.com' },
     { id: 'custom', name: '自定义（兼容 /images/generations 的接口）', base: '', model: '' }
   ],
@@ -24020,9 +24023,9 @@ var MM_FAMS = [['silicon', '硅基流动'], ['zhipu', '智谱'], ['ark', '豆包
 /* 这几类模型在课件里是干什么用的：老师看的是用途，不是模型的种类 */
 var MM_USE = { img: '配图', tts: '配音', asr: '跟读打分', video: '短视频' };
 function mmFamily(a) {
-  a = a || S.settings.ai; var h = mmHost(a.base);
+  a = a || S.settings.ai; var h = mmHost(a.base), fb = String(a.base || '');
   if (!h) return { doubao: 'ark', glm: 'zhipu', silicon: 'silicon', openai: 'openai' }[a.provider] || 'other';
-  return /volces\.com|volcengine/.test(h) ? 'ark' : /bigmodel\.cn/.test(h) ? 'zhipu' : /siliconflow/.test(h) ? 'silicon' : /(^|\.)openai\.com$/.test(h) ? 'openai' : /minimax/.test(h) ? 'minimax' : 'other';
+  return /volces\.com|volcengine/.test(h) ? 'ark' : /bigmodel\.cn/.test(h) ? 'zhipu' : /siliconflow/.test(h) ? 'silicon' : /(^|\.)openai\.com$/.test(h) ? 'openai' : /minimax/.test(h) ? 'minimax' : /antdigital\.com/.test(h) || /antdigital\.com/.test(fb) ? 'antmaas' : 'other';
 }
 /* 这一家有没有这一类模型的现成写法：有就返回那一条预设（默认模型名、嗓音都在里面） */
 function mmFollow(kind, fam) { var l = MM_PRESETS[kind]; for (var i = 0; i < l.length; i++) if (l[i].id === fam) return l[i]; return null; }
@@ -24073,12 +24076,12 @@ var MM = {
     return get(url).catch(function () { if (px) return get(px[1] + url); throw new Error('x'); }).catch(function () { throw MM.err('生成好了，但浏览器取不回这个文件（服务商的下载地址不允许网页直接读取）。', { link: url }); });
   },
   /* 方舟按像素分档计价，261 万像素以内是最便宜的一档；图片存进课件前本来就会压到最长边 1920，没必要生成更大的 */
-  SIZES: { ark: { '16:9': '1920x1080', '4:3': '1856x1392', '1:1': '1600x1600' }, zhipu: { '16:9': '1344x768', '4:3': '1152x864', '1:1': '1024x1024' }, other: { '16:9': '1280x720', '4:3': '1024x768', '1:1': '1024x1024' } },
+  SIZES: { ark: { '16:9': '1920x1080', '4:3': '1856x1392', '1:1': '1600x1600' }, zhipu: { '16:9': '1344x768', '4:3': '1152x864', '1:1': '1024x1024' }, antmaas: { '16:9': '1664x928', '4:3': '1472x1140', '1:1': '1328x1328' }, other: { '16:9': '1280x720', '4:3': '1024x768', '1:1': '1024x1024' } },
   /* 文生图：o = { prompt, size('16:9' | '4:3' | '1:1'), signal }，返回素材 id */
   img: function (o) {
     var c = MM.eff('img');
     if (c.provider === 'modelscope' || /modelscope\.(cn|ai)/i.test(c.base || '')) return mmScopeImg(o, c);
-    var fam = c.provider === 'ark' || /volces\.com/.test(c.base) ? 'ark' : c.provider === 'zhipu' || /bigmodel/.test(c.base) ? 'zhipu' : 'other', size = (MM.SIZES[fam][o.size] || MM.SIZES[fam]['4:3']);
+    var fam = c.provider === 'ark' || /volces\.com/.test(c.base) ? 'ark' : c.provider === 'zhipu' || /bigmodel/.test(c.base) ? 'zhipu' : (c.provider === 'antmaas' || /antdigital\.com/.test(c.base || '')) ? 'antmaas' : 'other', size = (MM.SIZES[fam][o.size] || MM.SIZES[fam]['4:3']);
     var body = { model: c.model, prompt: o.prompt, size: size, n: 1 };
     if (fam === 'ark') { body.response_format = 'b64_json'; body.watermark = false; delete body.n; if (/seedream-5/.test(c.model)) body.output_format = 'jpeg'; }   // 5 系列能直接出 JPEG：比 PNG 小七八倍，传回来快得多
     if (c.provider === 'silicon' || /siliconflow/.test(c.base)) { body.image_size = size; body.batch_size = 1; }
@@ -26219,7 +26222,7 @@ function renderSetBody() {
       '<div class="field"><label>隐私</label><label class="chk" style="height:38px"><input type="checkbox" data-chg="ai-mask"' + (a.mask ? ' checked' : '') + '>发送前隐去学生姓名</label><div class="hint">姓名替换成【学生07】这样的编号，结果回来后自动换回</div></div></div>' +
       '<div style="display:flex;gap:10px;align-items:center"><button class="btn btn-dark" data-act="ai-test">测试连接</button><span id="aiTestRes" class="muted" style="font-size:13px"></span></div></div>' +
       mmSummaryHTML() +
-      '<div class="panel set-sec"><div class="panel-title">连不上？</div><div style="font-size:13px;line-height:1.85;color:var(--ink2)">网页直接调用 AI 时，有些服务商会拦截（跨域限制）。DeepSeek、Kimi、OpenAI、Claude 一般可以直接用；如果提示「连不上」，可以：<br>① 换一家服务商试试；② 用开源包里的 <span class="kbd">ai-proxy.js</span>：电脑装好 Node.js 后运行 <span class="kbd">node ai-proxy.js</span>，再把接口地址改成 <span class="kbd">http://127.0.0.1:8787/</span> 加原地址，例如 <span class="kbd">http://127.0.0.1:8787/https://api.deepseek.com</span>。<br>API Key 只保存在这台电脑的浏览器里，不会上传到任何地方。</div></div>';
+      '<div class="panel set-sec"><div class="panel-title">连不上？</div><div style="font-size:13px;line-height:1.85;color:var(--ink2)">网页直接调用 AI 时，有些服务商会拦截（跨域限制）。DeepSeek、Kimi、OpenAI、Claude 一般可以直接用；如果提示「连不上」，可以：<br>① 换一家服务商试试；② 用开源包里的 <span class="kbd">ai-proxy.js</span>：电脑装好 Node.js 后运行 <span class="kbd">node ai-proxy.js</span>，再把接口地址改成 <span class="kbd">http://127.0.0.1:8787/</span> 加原地址，例如 <span class="kbd">http://127.0.0.1:8787/https://api.deepseek.com</span>。<br><b>用蚂蚁数科 MaaS（maas.antdigital.com）注意：</b>它的官方接口不允许网页直接跨域调用（预检会被拦）。有两种办法：① 在电脑上跑 <span class="kbd">ai-proxy.js</span> 并把地址写成 <span class="kbd">http://127.0.0.1:8787/https://maas-api.antdigital.com/v1</span>（仅本机可用）；② 用你自备的 https 中转，地址写成 <span class="kbd">https://你的中转地址/https://maas-api.antdigital.com/v1</span>（多设备可用，页面要求 https）。<br>API Key 只保存在这台电脑的浏览器里，不会上传到任何地方。</div></div>';
   } else if (SetP.sec === 'data') {
     var size = 0; try { size = (Store.get(STORE_KEY) || '').length; } catch (e) { }
     var days = st.lastBackup ? Math.floor((Date.now() - st.lastBackup) / 86400000) : null;
